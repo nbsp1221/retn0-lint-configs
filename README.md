@@ -12,7 +12,7 @@ This monorepo provides my personal linting and formatting configuration packages
 Use Oxlint for the rules it supports and ESLint for the remaining rules. The compatibility config disables overlapping ESLint rules.
 
 ```sh
-npm install -D eslint oxlint oxlint-tsgolint @retn0/eslint-config @retn0/eslint-config-oxlint @retn0/oxlint-config
+npm install -D eslint oxlint@1.89 oxlint-tsgolint @retn0/eslint-config @retn0/eslint-config-oxlint @retn0/oxlint-config
 ```
 
 Create `oxlint.config.mts`:
@@ -73,6 +73,6 @@ This repository contains four public packages:
 
 - [Node.js](https://nodejs.org) 24.0.0 or higher
 - [ESLint](https://eslint.org) 10.x
-- [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) 0.72.x
-- [Oxlint](https://oxc.rs/docs/guide/usage/linter) 1.89.x
-- [oxlint-tsgolint](https://oxc.rs/docs/guide/usage/linter/type-aware) 7.0.2003 or higher
+- [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) 0.72.0 or later in the 0.x series
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter) 1.89.0 or later in the 1.x series for standalone use, or 1.89.x with the ESLint compatibility config
+- [oxlint-tsgolint](https://oxc.rs/docs/guide/usage/linter/type-aware) matching your installed Oxlint version's peer requirement (7.0.2003 or higher for Oxlint 1.89.x)

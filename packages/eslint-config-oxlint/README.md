@@ -16,14 +16,16 @@ My personal ESLint compatibility configuration for `@retn0/oxlint-config`.
 
 ```sh
 # npm
-npm install -D eslint oxlint oxlint-tsgolint @retn0/eslint-config @retn0/eslint-config-oxlint @retn0/oxlint-config
+npm install -D eslint oxlint@1.89 oxlint-tsgolint @retn0/eslint-config @retn0/eslint-config-oxlint @retn0/oxlint-config
 
 # pnpm
-pnpm add -D eslint oxlint oxlint-tsgolint @retn0/eslint-config @retn0/eslint-config-oxlint @retn0/oxlint-config
+pnpm add -D eslint oxlint@1.89 oxlint-tsgolint @retn0/eslint-config @retn0/eslint-config-oxlint @retn0/oxlint-config
 
 # yarn
-yarn add -D eslint oxlint oxlint-tsgolint typescript@6 @retn0/eslint-config @retn0/eslint-config-oxlint @retn0/oxlint-config
+yarn add -D eslint oxlint@1.89 oxlint-tsgolint typescript@6 @retn0/eslint-config @retn0/eslint-config-oxlint @retn0/oxlint-config
 ```
+
+The compatibility adapter uses the rule mappings for Oxlint 1.89.x.
 
 For type-aware linting with Yarn, use `nodeLinker: node-modules` in `.yarnrc.yml`.
 

@@ -280,16 +280,13 @@ importers:
   packages/oxfmt-config:
     dependencies:
       oxfmt:
-        specifier: '>=0.72.0 <0.73.0'
+        specifier: '>=0.72.0 <1'
         version: 0.72.0
 
   packages/oxlint-config:
     dependencies:
-      eslint-plugin-oxlint:
-        specifier: 1.89.0
-        version: 1.89.0(oxlint@1.89.0(oxlint-tsgolint@7.0.2003))
       oxlint:
-        specifier: ~1.89.0
+        specifier: ^1.89.0
         version: 1.89.0(oxlint-tsgolint@7.0.2003)
       oxlint-tsgolint:
         specifier: '>=7.0.2003'

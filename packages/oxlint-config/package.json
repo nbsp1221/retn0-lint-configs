@@ -23,7 +23,8 @@
     "directory": "packages/oxlint-config"
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES.txt"
   ],
   "type": "module",
   "main": "dist/index.js",
@@ -39,14 +40,11 @@
     "build": "tsdown",
     "prepack": "pnpm build"
   },
-  "dependencies": {
-    "eslint-plugin-oxlint": "1.89.0"
-  },
   "devDependencies": {
     "@retn0/common": "workspace:*"
   },
   "peerDependencies": {
-    "oxlint": "~1.89.0",
+    "oxlint": "^1.89.0",
     "oxlint-tsgolint": ">=7.0.2003"
   },
   "engines": {

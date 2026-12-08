@@ -8,7 +8,7 @@ My personal Oxfmt configuration.
 ## Requirements
 
 - [Node.js](https://nodejs.org) 24.0.0 or higher
-- [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) 0.72.x
+- [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) 0.72.0 or later in the 0.x series
 
 ## Installation
 

@@ -7,6 +7,7 @@ export default defineConfig({
   fixedExtension: false,
   format: ['esm'],
   deps: {
-    alwaysBundle: ['@retn0/common'],
+    // Bundle the core rule list so the standalone preset does not inherit the adapter's peer range.
+    alwaysBundle: ['@retn0/common', 'eslint-plugin-oxlint'],
   },
 });
