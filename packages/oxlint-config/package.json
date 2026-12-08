@@ -23,7 +23,8 @@
     "directory": "packages/oxlint-config"
   },
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES.txt"
   ],
   "type": "module",
   "main": "dist/index.js",

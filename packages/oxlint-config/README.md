@@ -9,7 +9,7 @@ My personal Oxlint configuration.
 
 - [Node.js](https://nodejs.org) 24.0.0 or higher
 - [Oxlint](https://oxc.rs/docs/guide/usage/linter) 1.89.0 or later in the 1.x series
-- [oxlint-tsgolint](https://oxc.rs/docs/guide/usage/linter/type-aware) 7.0.2003 or higher
+- [oxlint-tsgolint](https://oxc.rs/docs/guide/usage/linter/type-aware) matching your installed Oxlint version's peer requirement (7.0.2003 or higher for Oxlint 1.89.x)
 
 ## Installation
 
