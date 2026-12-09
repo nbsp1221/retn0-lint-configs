@@ -1,5 +1,13 @@
 # @retn0/oxlint-config
 
+## 3.1.0
+
+### Minor Changes
+
+- [#13](https://github.com/nbsp1221/retn0-lint-configs/pull/13) [`f6e3b9c`](https://github.com/nbsp1221/retn0-lint-configs/commit/f6e3b9c0ff42b27cdfbf1c0b7df7999f78704bfd) Thanks [@nbsp1221](https://github.com/nbsp1221)! - Use Oxlint's default severities for inherited rules. Some diagnostics that previously failed lint now appear as warnings, including in combined runs where the compatibility adapter delegates those rules to Oxlint. Rules explicitly configured by the preset take precedence. To retain the previous category-level behavior, pass `{ categories: { correctness: 'error' } }` as a native override.
+
+- [#11](https://github.com/nbsp1221/retn0-lint-configs/pull/11) [`bd66e07`](https://github.com/nbsp1221/retn0-lint-configs/commit/bd66e07a96756b14ae2a79c65615e03d59c111ea) Thanks [@nbsp1221](https://github.com/nbsp1221)! - Support Oxlint 1.89.0 and later 1.x releases for standalone use. When combining with ESLint, use the Oxlint version required by `@retn0/eslint-config-oxlint`.
+
 ## 3.0.0
 
 ### Major Changes

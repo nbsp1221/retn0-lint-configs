@@ -1,5 +1,11 @@
 # @retn0/eslint-config-oxlint
 
+## 0.2.1
+
+### Patch Changes
+
+- [#11](https://github.com/nbsp1221/retn0-lint-configs/pull/11) [`bd66e07`](https://github.com/nbsp1221/retn0-lint-configs/commit/bd66e07a96756b14ae2a79c65615e03d59c111ea) Thanks [@nbsp1221](https://github.com/nbsp1221)! - Install Oxlint 1.89.x in the combined setup examples to match the compatibility adapter's rule mappings.
+
 ## 0.2.0
 
 ### Minor Changes
