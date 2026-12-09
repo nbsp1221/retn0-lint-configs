@@ -54,7 +54,7 @@ export default retn0(
 );
 ```
 
-Include your TypeScript source and config files in `tsconfig.json`.
+Add `node_modules/` to `.gitignore` and include your TypeScript source and config files in `tsconfig.json`.
 
 Then run both tools:
 
@@ -111,7 +111,7 @@ export default retn0({ environments: ['node'] }, eslintConfigOxlint(oxlintConfig
 
 ## Vitest
 
-With `vitest: true`, Oxlint runs the recommended Vitest rules on matching test files. See the [Vitest setup](../oxlint-config#vitest) for file patterns and globals. Enable [ESLint's `vitest` option](../eslint-config#vitest) as well when using Vitest globals.
+Set `vitest: true` in both presets to enable the recommended Vitest rules and test-scoped globals. The compatibility config suppresses duplicate ESLint diagnostics for rules that Oxlint runs. See the [Oxlint Vitest configuration](../oxlint-config#vitest) for file patterns and rule overrides.
 
 ## License
 

@@ -1,4 +1,6 @@
+import createEslintConfig from '@retn0/eslint-config';
 import createConfig from '@retn0/oxlint-config';
+import { ESLint } from 'eslint';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type TempProject, createTempProject } from '../helpers/temp-project.js';
 import {
@@ -65,6 +67,39 @@ export function Component({ enabled }: { enabled: boolean }) {
         'typescript(no-unsafe-call)',
         'react-hooks(rules-of-hooks)',
       ]),
+    );
+  });
+
+  it('reports incompatible React libraries as warnings in both presets', async () => {
+    project = await createTempProject('react-incompatible-library');
+    await writeOxlintProject(project);
+    await project.writeFile(
+      'form.jsx',
+      `
+import { useForm } from 'react-hook-form';
+
+export function Form() {
+  const { watch } = useForm();
+  return <p>{watch('name')}</p>;
+}
+`,
+    );
+
+    const eslint = new ESLint({
+      cwd: project.root,
+      overrideConfigFile: true,
+      overrideConfig: createEslintConfig({ react: true }),
+    });
+    const [eslintResult] = await eslint.lintFiles(['form.jsx']);
+    const oxlintResult = await project.runBin('oxlint', ['--format=json', 'form.jsx']);
+
+    expect(eslintResult.errorCount).toBe(0);
+    expect(eslintResult.messages).toContainEqual(
+      expect.objectContaining({ ruleId: 'react-hooks/incompatible-library', severity: 1 }),
+    );
+    expect(oxlintResult.exitCode, oxlintResult.stdout).toBe(0);
+    expect(diagnosticEntries(oxlintResult.stdout)).toContainEqual(
+      expect.objectContaining({ code: 'react(incompatible-library)', severity: 'warning' }),
     );
   });
 

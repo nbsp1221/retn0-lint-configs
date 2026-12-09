@@ -5,6 +5,8 @@
 
 My personal ESLint configuration.
 
+For a setup with both linters, follow the [combined Oxlint and ESLint guide](../eslint-config-oxlint).
+
 ## Requirements
 
 - [Node.js](https://nodejs.org) 24.0.0 or higher
@@ -25,7 +27,7 @@ yarn add -D eslint typescript@6 @retn0/eslint-config
 
 ## Usage
 
-Create an `eslint.config.mjs` file in the root of your project:
+Create an `eslint.config.mjs` file in the root of your project.
 
 ```js
 import retn0 from '@retn0/eslint-config';
@@ -35,80 +37,41 @@ export default retn0({
 });
 ```
 
-TypeScript files must be included in your `tsconfig.json`.
-
-Run ESLint:
-
-```sh
-npx eslint .
-```
+Include your TypeScript files in `tsconfig.json`, then run `npx eslint .`.
 
 ## Configuration
 
-The default options are:
+- `js` enables JavaScript rules and defaults to `true`.
+- `ts` enables TypeScript rules and defaults to `true`. TypeScript files remain in scope with `ts: false`.
+- `stylistic` enables code-style rules when `js` or `ts` is enabled and defaults to `true`.
+- `react` enables React and React Hooks rules and defaults to `false`.
+- `perfectionist` enables sorting rules and defaults to `false`.
+- `vitest` enables Vitest rules and globals in test files and defaults to `false`.
+- `environments` declares globals for the selected runtimes, such as `node` or `browser`, and defaults to `[]`.
+
+### Local overrides
+
+Pass local overrides after the options object. In the combined setup, append them after the compatibility config as shown below.
 
 ```js
-export default retn0({
-  environments: [],
-  js: true,
-  ts: true,
-  stylistic: true,
-  react: false,
-  perfectionist: false,
-  vitest: false,
-});
-```
+import retn0 from '@retn0/eslint-config';
+import eslintConfigOxlint from '@retn0/eslint-config-oxlint';
+import oxlintConfig from './oxlint.config.mts';
 
-- `js`: Enable JavaScript rules.
-- `ts`: Enable TypeScript rules. Setting this to `false` does not exclude TypeScript files from linting.
-- `stylistic`: Enable code-style rules when JavaScript or TypeScript rules are enabled.
-- `react`: Enable React and React Hooks rules.
-- `perfectionist`: Enable sorting rules.
-- `vitest`: Enable Vitest rules and globals for test files.
-- `environments`: Declare globals for the selected runtime environments.
-
-Runtime environments are opt-in:
-
-```js
-export default retn0({
-  environments: ['browser'],
-  react: true,
-});
-```
-
-User overrides are appended after the shared config:
-
-```js
-export default retn0(
-  {
-    environments: ['node'],
+export default retn0({ environments: ['node'] }, eslintConfigOxlint(oxlintConfig), {
+  rules: {
+    '@stylistic/padding-line-between-statements': 'off',
   },
-  {
-    rules: {
-      'no-console': 'warn',
-    },
-  },
-);
+});
 ```
 
 ## Vitest
 
-Enable recommended Vitest rules and globals with `vitest: true` (default: `false`):
+The `vitest: true` option enables the recommended Vitest rules and globals for `**/*.{test,spec}.{js,mjs,cjs,jsx,ts,mts,cts,tsx}`. The `environments: ['vitest']` option declares globals for all JS/TS files.
 
-```js
-import retn0 from '@retn0/eslint-config';
+Prefer explicit imports from `vitest`. If using globals in TypeScript, add `vitest/globals` to the test tsconfig.
 
-export default retn0({
-  environments: ['node'],
-  vitest: true,
-});
-```
-
-Rules and globals apply only to `**/*.{test,spec}.{js,mjs,cjs,jsx,ts,mts,cts,tsx}`. Files named only by their `__tests__` directory are not included. Use scoped rule overrides when mixing test runners.
-
-Prefer explicit imports from `vitest`. If using globals in TypeScript, add `vitest/globals` to the test tsconfig. The `environments: ['vitest']` option declares globals for all JS/TS files without enabling Vitest rules.
-
-When also running Oxlint, use [`@retn0/eslint-config-oxlint`](../eslint-config-oxlint#vitest) to avoid duplicate diagnostics.
+Use the [combined Vitest setup](../eslint-config-oxlint#vitest) to let the compatibility config suppress duplicate ESLint diagnostics.
 
 ## License
 

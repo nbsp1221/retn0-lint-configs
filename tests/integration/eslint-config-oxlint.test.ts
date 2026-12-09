@@ -5,7 +5,11 @@ import { ESLint } from 'eslint';
 import ts from 'typescript';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type TempProject, createTempProject } from '../helpers/temp-project.js';
-import { vitestRecommendedViolations } from '../helpers/vitest-fixtures.js';
+import {
+  oxlintCodeToRuleId,
+  vitestRecommendedRuleIds,
+  vitestRecommendedViolations,
+} from '../helpers/vitest-fixtures.js';
 
 let project: TempProject | undefined;
 
@@ -519,15 +523,56 @@ export function validate(value: string): boolean {
     expect(necessaryResult.exitCode).toBe(0);
   });
 
-  it('supports the compatibility factory without the ESLint Vitest plugin', async () => {
-    project = await createTempProject('eslint-config-oxlint-vitest-default');
-    await writeVitestProject(project, false);
+  it.each([
+    { eslintVitest: false, oxlintVitest: false, reporter: 'neither' },
+    { eslintVitest: true, oxlintVitest: false, reporter: 'eslint' },
+    { eslintVitest: false, oxlintVitest: true, reporter: 'oxlint' },
+    { eslintVitest: true, oxlintVitest: true, reporter: 'oxlint' },
+  ])(
+    'reports Vitest diagnostics through $reporter (ESLint: $eslintVitest, Oxlint: $oxlintVitest)',
+    async ({ eslintVitest, oxlintVitest, reporter }) => {
+      project = await createTempProject('eslint-config-oxlint-vitest');
+      await project.writeFile('package.json', JSON.stringify({ type: 'module' }));
+      await project.writeFile(
+        'oxlint.config.mts',
+        `
+import retn0 from '@retn0/oxlint-config';
 
-    const result = await project.runBin('eslint', ['--format=json', 'fixture.test.js']);
+export default retn0({ js: false, ts: false, vitest: ${oxlintVitest} });
+`,
+      );
+      await project.writeFile(
+        'eslint.config.mjs',
+        `
+import retn0 from '@retn0/eslint-config';
+import eslintConfigOxlint from '@retn0/eslint-config-oxlint';
+import oxlintConfig from './oxlint.config.mts';
 
-    expect(result.exitCode).toBe(0);
-    expect(eslintRuleIds(result.stdout)).toEqual([]);
-  });
+export default retn0(
+  { js: false, ts: false, vitest: ${eslintVitest} },
+  eslintConfigOxlint(oxlintConfig),
+);
+`,
+      );
+      await project.writeFile('fixture.test.js', vitestRecommendedViolations);
+
+      const eslint = await project.runBin('eslint', ['--format=json', 'fixture.test.js']);
+      const oxlint = await project.runBin('oxlint', ['--format=json', 'fixture.test.js']);
+
+      expect(eslint.exitCode, eslint.stderr || eslint.stdout).toBe(reporter === 'eslint' ? 1 : 0);
+      expect([...new Set(eslintRuleIds(eslint.stdout))].sort()).toEqual(
+        reporter === 'eslint' ? vitestRecommendedRuleIds : [],
+      );
+      expect(oxlint.exitCode, oxlint.stderr || oxlint.stdout).toBe(reporter === 'oxlint' ? 1 : 0);
+      // The local Oxlint CLI produces this JSON schema.
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      const { diagnostics } = JSON.parse(oxlint.stdout) as { diagnostics: Array<{ code: string }> };
+      const oxlintRuleIds = diagnostics.map(({ code }) => oxlintCodeToRuleId(code));
+      expect([...new Set(oxlintRuleIds)].sort()).toEqual(
+        reporter === 'oxlint' ? vitestRecommendedRuleIds : [],
+      );
+    },
+  );
 
   it('preserves explicitly enabled Vitest rules not handled by Oxlint', async () => {
     const eslint = new ESLint({
@@ -555,46 +600,7 @@ it.only('throws', () => {
       'vitest/require-to-throw-message',
     ]);
   });
-
-  it('disables Vitest duplicates with the existing compatibility factory', async () => {
-    project = await createTempProject('eslint-config-oxlint-vitest');
-    await writeVitestProject(project, true);
-
-    const eslint = await project.runBin('eslint', ['--format=json', 'fixture.test.js']);
-    const oxlint = await project.runBin('oxlint', ['--format=json', 'fixture.test.js']);
-    // The local Oxlint CLI produces this JSON schema.
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    const diagnostics = JSON.parse(oxlint.stdout) as { diagnostics: Array<{ code: string }> };
-
-    expect(eslint.exitCode).toBe(0);
-    expect(eslintRuleIds(eslint.stdout)).toEqual([]);
-    expect(oxlint.exitCode).toBe(1);
-    expect(diagnostics.diagnostics.map(({ code }) => code)).toContain('vitest(no-focused-tests)');
-  });
 });
-
-async function writeVitestProject(project: TempProject, vitest: boolean): Promise<void> {
-  await project.writeFile('package.json', JSON.stringify({ type: 'module' }));
-  await project.writeFile(
-    'eslint.config.mjs',
-    `
-import retn0 from '@retn0/eslint-config';
-import eslintConfigOxlint from '@retn0/eslint-config-oxlint';
-import createOxlintConfig from '@retn0/oxlint-config';
-
-export default retn0({ js: false, ts: false, stylistic: false, vitest: ${vitest} }, eslintConfigOxlint(createOxlintConfig({ vitest: true })));
-`,
-  );
-  await project.writeFile(
-    'oxlint.config.mts',
-    `
-import retn0 from '@retn0/oxlint-config';
-
-export default retn0({ vitest: true });
-`,
-  );
-  await project.writeFile('fixture.test.js', vitestRecommendedViolations);
-}
 
 function eslintRuleIds(stdout: string): string[] {
   // The local ESLint CLI produces this JSON schema.
