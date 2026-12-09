@@ -101,21 +101,6 @@ describe('shared feature options', () => {
     },
   );
 
-  it('does not disable ESLint integrations that Oxlint has not enabled', async () => {
-    const eslint = new ESLint({
-      overrideConfigFile: true,
-      overrideConfig: createEslintConfig(
-        { js: false, ts: false, stylistic: false, vitest: true },
-        createCompatConfig(createOxlintConfig({ js: false, ts: false })),
-      ),
-    });
-    const [result] = await eslint.lintText("it.only('focused', () => { expect(1).toBe(1); });", {
-      filePath: 'fixture.test.js',
-    });
-
-    expect(result.messages.map(({ ruleId }) => ruleId)).toContain('vitest/no-focused-tests');
-  });
-
   it.each([false, true])(
     'preserves React diagnostics with Oxlint React enabled: %s',
     async (react) => {

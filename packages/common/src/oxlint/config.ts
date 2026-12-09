@@ -23,9 +23,6 @@ export function createOxlintConfig(options: LintOptions = {}, ...overrides: Oxli
   }
 
   const config = {
-    categories: {
-      correctness: 'error',
-    },
     ignorePatterns: ['node_modules/**', 'dist/**', 'coverage/**'],
     options: {
       typeAware: ts,

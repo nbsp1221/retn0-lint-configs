@@ -32,7 +32,7 @@ describe('oxlint config exports', () => {
       'generated/**',
     ]);
     expect(config.options).toMatchObject({ typeAware: true });
-    expect(config.categories).toMatchObject({ correctness: 'error' });
+    expect(config).not.toHaveProperty('categories');
     expect(config.plugins).toEqual(expect.arrayContaining(['oxc', 'typescript', 'unicorn']));
     expect(config.rules).toMatchObject({ 'no-console': 'warn' });
   });
@@ -45,11 +45,12 @@ describe('oxlint config exports', () => {
     const config = createConfig(
       {},
       { ignorePatterns: ['generated/**'] },
-      { rules: { 'no-console': 'warn' } },
+      { categories: { correctness: 'error' }, rules: { 'no-console': 'warn' } },
     );
 
     expect(config.ignorePatterns).toContain('generated/**');
     expect(createConfig({})).toEqual(createConfig());
+    expect(config.categories).toEqual({ correctness: 'error' });
     expect(config.rules).toMatchObject({ 'no-console': 'warn' });
   });
 });

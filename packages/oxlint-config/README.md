@@ -8,29 +8,29 @@ My personal Oxlint configuration.
 ## Requirements
 
 - [Node.js](https://nodejs.org) 24.0.0 or higher
-- [Oxlint](https://oxc.rs/docs/guide/usage/linter) 1.89.0 or later in the 1.x series
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter) with a version allowed by the installed preset's `peerDependencies`
 - [oxlint-tsgolint](https://oxc.rs/docs/guide/usage/linter/type-aware) matching your installed Oxlint version's peer requirement (7.0.2003 or higher for Oxlint 1.89.x)
 
 ## Installation
 
 ```sh
 # npm
-npm install -D oxlint oxlint-tsgolint @retn0/oxlint-config
+npm install -D oxlint@1.89 oxlint-tsgolint @retn0/oxlint-config
 
 # pnpm
-pnpm add -D oxlint oxlint-tsgolint @retn0/oxlint-config
+pnpm add -D oxlint@1.89 oxlint-tsgolint @retn0/oxlint-config
 
 # yarn
-yarn add -D oxlint oxlint-tsgolint @retn0/oxlint-config
+yarn add -D oxlint@1.89 oxlint-tsgolint @retn0/oxlint-config
 ```
 
-For type-aware linting with Yarn, use `nodeLinker: node-modules` in `.yarnrc.yml`.
+Check the installed preset's peer range when using a newer Oxlint version. For type-aware linting with Yarn, use `nodeLinker: node-modules` in `.yarnrc.yml`.
 
 ## Usage
 
 This preset creates a complete Oxlint config and enables type-aware linting by default.
 
-Create an `oxlint.config.mts` file in the root of your project:
+Create an `oxlint.config.mts` file in the root of your project.
 
 ```ts
 import retn0 from '@retn0/oxlint-config';
@@ -38,7 +38,7 @@ import retn0 from '@retn0/oxlint-config';
 export default retn0();
 ```
 
-Include your TypeScript files in `tsconfig.json`, then run:
+Add `node_modules/` to `.gitignore` and include your TypeScript files in `tsconfig.json`. Then run Oxlint.
 
 ```sh
 npx oxlint .
