@@ -101,6 +101,46 @@ describe('shared feature options', () => {
     },
   );
 
+  it.each([true, false])('checks TypeScript filenames once when js is %s', async (js) => {
+    project = await createTempProject('filename-case');
+    await project.writeFile(
+      'tsconfig.json',
+      JSON.stringify({ compilerOptions: { strict: true }, include: ['src/**/*'] }),
+    );
+    const valid = 'src/SharedFolder/profile-card.test.tsx';
+    const invalid = 'src/SharedFolder/ProfileCard.tsx';
+    await project.writeFile(valid, 'export const value = 1;');
+    await project.writeFile(invalid, 'export const value = 2;');
+
+    const options = { js };
+    const oxlintConfig = createOxlintConfig(options);
+    await project.writeFile('.oxlintrc.json', JSON.stringify(oxlintConfig));
+    const standalone = new ESLint({
+      cwd: project.root,
+      overrideConfigFile: true,
+      overrideConfig: createEslintConfig(options),
+    });
+    const combined = new ESLint({
+      cwd: project.root,
+      overrideConfigFile: true,
+      overrideConfig: createEslintConfig(options, createCompatConfig(oxlintConfig)),
+    });
+
+    const validOxlint = await project.runBin('oxlint', ['--format=json', valid]);
+    const invalidOxlint = await project.runBin('oxlint', ['--format=json', invalid]);
+    const [validEslint, invalidEslint] = await standalone.lintFiles([valid, invalid]);
+    const [combinedEslint] = await combined.lintFiles([invalid]);
+
+    expect(validOxlint.exitCode).toBe(0);
+    expect(validEslint.messages).toEqual([]);
+    expect(invalidOxlint.exitCode).toBe(js ? 1 : 0);
+    expect(invalidOxlint.stdout.includes('unicorn(filename-case)')).toBe(js);
+    expect(invalidEslint.messages.map(({ ruleId, severity }) => [ruleId, severity])).toEqual(
+      js ? [['unicorn/filename-case', 2]] : [],
+    );
+    expect(combinedEslint.messages).toEqual([]);
+  });
+
   it.each([false, true])(
     'preserves React diagnostics with Oxlint React enabled: %s',
     async (react) => {
