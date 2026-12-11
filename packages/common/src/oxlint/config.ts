@@ -6,6 +6,7 @@ import { resolveLintOptions } from '../options.js';
 import { jsPolicyLayers } from '../policies/js.js';
 import { reactPolicyLayers } from '../policies/react.js';
 import { tsPolicyLayers } from '../policies/ts.js';
+import { unicornPolicyLayers } from '../policies/unicorn.js';
 import { vitestPolicyLayers } from '../policies/vitest.js';
 import { toOxlintOverrides } from '../tool-rules.js';
 import { mergeOxlintConfigs } from './merge-config.js';
@@ -34,7 +35,7 @@ export function createOxlintConfig(options: LintOptions = {}, ...overrides: Oxli
     ],
     rules,
     overrides: [
-      ...(js ? toOxlintOverrides(jsPolicyLayers) : []),
+      ...(js ? toOxlintOverrides([...jsPolicyLayers, ...unicornPolicyLayers]) : []),
       ...(ts ? toOxlintOverrides(tsPolicyLayers) : []),
       ...(react ? toOxlintOverrides(reactPolicyLayers) : []),
       ...(vitest

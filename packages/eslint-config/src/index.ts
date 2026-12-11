@@ -9,6 +9,7 @@ import { reactHooksConfigs } from './configs/react-hooks.js';
 import { reactConfigs } from './configs/react.js';
 import { stylisticConfigs } from './configs/stylistic.js';
 import { tsConfigs } from './configs/ts.js';
+import { unicornConfigs } from './configs/unicorn.js';
 import { vitestConfigs } from './configs/vitest.js';
 
 export type { RuntimeEnvironment };
@@ -31,7 +32,7 @@ export function createConfig(
 
   const config = [
     ...createBaseConfigs({ environments }),
-    ...(js ? jsConfigs : []),
+    ...(js ? [...jsConfigs, ...unicornConfigs] : []),
     ...(ts ? tsConfigs : []),
     ...(stylistic && (js || ts) ? stylisticConfigs : []),
     ...(react ? [...reactConfigs, ...reactHooksConfigs] : []),
