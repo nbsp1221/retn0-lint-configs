@@ -1,8 +1,6 @@
 import type { PolicyLayer } from '../types.js';
 import { jsFilePatterns, noUnusedVarsRule, testFilePatterns } from './common.js';
 
-const filenameCase = { case: 'kebabCase' } as const;
-
 export const jsPolicyLayers: PolicyLayer[] = [
   {
     name: 'js',
@@ -238,22 +236,6 @@ export const jsPolicyLayers: PolicyLayer[] = [
             memberSyntaxSortOrder: ['none', 'all', 'multiple', 'single'],
           },
         ],
-      },
-    },
-  },
-  {
-    name: 'js/filename',
-    files: ['**/*.{ts,tsx}'],
-    rules: {
-      /**
-       * @see https://oxc.rs/docs/guide/usage/linter/rules/unicorn/filename-case
-       */
-      'unicorn/filename-case': {
-        config: ['error', filenameCase],
-        tools: {
-          eslint: { config: ['error', { ...filenameCase, checkDirectories: false }] },
-          oxlint: {},
-        },
       },
     },
   },

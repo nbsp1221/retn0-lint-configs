@@ -4,6 +4,7 @@ import {
   jsPolicyLayers,
   reactPolicyLayers,
   tsPolicyLayers,
+  unicornPolicyLayers,
   vitestPolicyLayers,
 } from '@retn0/common';
 import oxlint from 'eslint-plugin-oxlint';
@@ -11,6 +12,7 @@ import { toEslintCompatRuleMappings } from './rule-mappings.js';
 
 const ruleMappings = toEslintCompatRuleMappings([
   ...jsPolicyLayers,
+  ...unicornPolicyLayers,
   ...tsPolicyLayers,
   ...reactPolicyLayers,
   ...vitestPolicyLayers,
